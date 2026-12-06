@@ -1,77 +1,42 @@
 # My Good Enough Project
 
-Basic project scaffolding adapted from [good-enough-project](https://github.com/bvreede/good-enough-project) by [Barbara Vreede](https://github.com/bvreede), which is based on [Reproducible Science Cookiecutter](https://github.com/mkrapp/cookiecutter-reproducible-science) template by [Mario Krapp](https://github.com/mkrapp)
+A simple Cookiecutter template for research projects. Uses uv for Python dependencies and keeps code, data, notes, and results organized.
 
-## Project setup
+## Setup
 
-1. [Install uv](https://docs.astral.sh/uv/getting-started/installation/), then open your projects folder and generate the scaffolding. `uvx` runs Cookiecutter without installing it globally.
-
-   ```powershell
-   cd C:\Projects
-   uvx cookiecutter gh:fmartelg/my-good-enough-project
-   ```
-
-   Replace the generic name, email, and GitHub username with your own details when prompted. Choose a `python_version` (default: `3.13`).
-
-2. Change to the generated project folder and create its environment and lockfile:
-
-   ```powershell
-   cd C:\Projects\mynewproj
-   uv sync
-   ```
-
-   uv uses `.python-version`, downloading Python if needed unless downloads are disabled in your uv configuration, and creates `.venv/` and `uv.lock`. Projects are configured for running research scripts, not building or installing a Python package.
-
-3. Initialize a Git repository:
-
-   ```powershell
-   git init
-   ```
-
-   Commit `pyproject.toml`, `.python-version`, and the generated `uv.lock`. The lockfile is generated per project rather than included in the template; `.venv/` stays out of Git.
-
-4. Add dependencies as needed:
-
-   ```powershell
-   uv add pandas "scikit-learn>=1.2"
-   uv add --dev pytest
-   ```
-
-   `uv add` updates `pyproject.toml`, `uv.lock`, and the environment. Use `uv remove <package>` to remove a dependency.
-
-5. Run your code without manually activating the environment:
-
-   ```powershell
-   uv run python src/your_script.py
-   ```
-
-   Replace `src/your_script.py` with your own script. After cloning an existing generated project, run `uv sync --locked` to recreate its environment from the committed lockfile. To deliberately upgrade dependencies, run `uv lock --upgrade` followed by `uv sync`, then commit the updated lockfile.
-
-## Sharing safely
-
-The repository and generated projects ignore `.env` files and common private-key filenames. A sanitized `.env.example` is allowed; never put real credentials in it. Ignore rules do not protect files already tracked by Git, so review staged changes before pushing.
-
-Keep sensitive research data out of Git. Generated projects ignore `data/raw`, `data/processed`, and `data/temp`, but other directories, including `results/`, are not automatically private.
-
-If a credential has ever been committed, revoke or rotate it immediately. Removing it from the current files does not remove it from Git history.
-
-## Template validation
-
-GitHub Actions validates generated projects on Windows and Linux with Python 3.13 and 3.15. It checks generic defaults, custom metadata, environment creation, locked syncing, running Python, and secret-file ignore rules. The workflow uses read-only repository permissions and commit-pinned actions.
-
-To run the same tests locally with your installed Python:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run:
 
 ```shell
-uv run --no-project --with cookiecutter python -m unittest discover -s tests -v
+uvx cookiecutter gh:fmartelg/my-good-enough-project
 ```
 
-## Project Structure
+Enter your project details and choose a Python version (default: `3.13`). Cookiecutter creates a folder using the `project_slug` you choose.
 
-The project structure distinguishes three kinds of folders:
+Change into that folder. For example, if `project_slug` is `my-project`:
 
-- read-only (RO): not edited by either code or researcher
-- human-writeable (HW): edited by the researcher only.
-- project-generated (PG): folders generated when running the code; these folders can be deleted or emptied and will be completely reconstituted as the project is run.
+```shell
+cd my-project
+uv sync
+git init
+```
+
+uv creates `.venv/` (the local Python environment) and `uv.lock` (exact dependency versions). Commit `pyproject.toml` (project settings and dependencies), `.python-version` (the Python version to use), and `uv.lock`. Keep `.venv/` out of Git.
+
+## Using your project
+
+Add the packages you need and run your scripts:
+
+```shell
+uv add pandas "scikit-learn>=1.2"
+uv add --dev pytest
+uv run python src/your_script.py
+```
+
+These are examples; replace the packages and script with your own. No environment activation is needed. Use `uv remove <package>` to remove a dependency.
+
+After cloning a generated project with its committed lockfile, run `uv sync --locked` to recreate its environment.
+
+## Project structure
 
 ```text
 .
@@ -80,26 +45,30 @@ The project structure distinguishes three kinds of folders:
 ├── CITATION.md
 ├── LICENSE.md
 ├── README.md
-├── pyproject.toml      <- Project metadata and direct dependencies (HW)
-├── uv.lock             <- Resolved dependencies, generated by uv and committed (PG)
-├── bin                <- Compiled and external code, ignored by git (PG)
-│   └── external       <- Any external source code, ignored by git (RO)
-├── config             <- Configuration files (HW)
-├── data               <- All project data, ignored by git
-│   ├── processed      <- The final, canonical data sets for modeling. (PG)
-│   ├── raw            <- The original, immutable data dump. (RO)
-│   └── temp           <- Intermediate data that has been transformed. (PG)
-├── docs               <- Documentation notebook for users (HW)
-│   ├── manuscript     <- Manuscript source, e.g., LaTeX, Markdown, etc. (HW)
-│   ├── notes          <- Project notes (HW)
-│   ├── ref            <- Reference documents, e.g terms of reference, background docs, etc. (HW)
-│   └── reports        <- Other project reports and notebooks (e.g. Jupyter, .Rmd) (HW)
-├── results
-│   ├── figures        <- Figures for the manuscript or reports (PG)
-│   └── output         <- Other output for the manuscript or reports (PG)
-└── src                <- Source code for this project (HW)
+├── pyproject.toml      # Project details and dependencies
+├── uv.lock             # Created by uv; commit and keep this file
+├── bin/
+│   └── external/       # External code and binaries; bin/ is ignored
+├── config/             # Configuration files
+├── data/
+│   ├── processed/      # Processed data; ignored
+│   ├── raw/            # Original data; ignored
+│   └── temp/           # Intermediate data; ignored
+├── docs/
+│   ├── manuscript/
+│   ├── notes/
+│   ├── ref/
+│   └── reports/
+├── results/
+│   ├── figures/
+│   └── output/
+└── src/                # Your scripts
 ```
 
-## License
+`.env` files, common private-key files, and the three data subfolders above are ignored via `.gitignored`. Other locations, including `results/`, are not. Only put placeholder values in `.env.example`.
 
-This project is licensed under the terms of the [MIT License](/LICENSE.md).
+## Credits and license
+
+Adapted from [good-enough-project](https://github.com/bvreede/good-enough-project) by Barbara Vreede, based on [Reproducible Science Cookiecutter](https://github.com/mkrapp/cookiecutter-reproducible-science) by Mario Krapp.
+
+Licensed under the [MIT License](LICENSE.md).
