@@ -1,66 +1,43 @@
-# {{cookiecutter.project_name}}
+# {{ cookiecutter.project_name }}
 
-Version {{cookiecutter.version}}
-
-{{cookiecutter.project_short_description}}
+{{ cookiecutter.project_short_description }}
 
 ## Setup
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run from this folder:
-
-```shell
-uv sync
-```
-
-The project uses Python {{cookiecutter.python_version}}, set in `.python-version`. uv creates `.venv/` and `uv.lock`. Commit `pyproject.toml`, `.python-version`, and `uv.lock`; keep `.venv/` out of Git.
-
-After cloning this project with its committed lockfile, use `uv sync --locked` to recreate the environment.
-
-## Dependencies and scripts
-
-```shell
-uv add pandas "scikit-learn>=1.2"
-uv add --dev pytest
-uv run python src/your_script.py
-```
-
-These are examples; replace the packages and script with your own. No environment activation is needed. Use `uv remove <package>` to remove a dependency. Keep `uv.lock` to reproduce your dependency versions.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run `uv sync` from this directory. It uses the Python version in `.python-version` and creates `.venv/` (the local environment) and `uv.lock` (the resolved dependency versions). Commit `uv.lock` and keep `.venv/` out of Git.
 
 ## Project structure
 
 ```text
 .
-├── .gitignore
-├── .python-version
-├── CITATION.md
-├── LICENSE.md
-├── README.md
-├── pyproject.toml      # Project details and dependencies
-├── uv.lock             # Created by uv; commit and keep this file
+├── .gitignore          # Files and folders Git should ignore
+├── .python-version     # Python version to use
+├── CITATION.md         # How to cite this project
+├── LICENSE.md          # Project license
+├── README.md           # Project overview and setup
+├── pyproject.toml      # Project settings and dependencies
 ├── bin/
-│   └── external/       # External code and binaries; bin/ is ignored
-├── config/             # Configuration files
+│   └── external/       # External tools, source code, and binaries
+├── config/             # Project configuration files
 ├── data/
-│   ├── processed/      # Processed data; ignored
-│   ├── raw/            # Original data; ignored
-│   └── temp/           # Intermediate data; ignored
+│   ├── processed/      # Final datasets used for analysis or modeling
+│   ├── raw/            # Original data; leave it unchanged
+│   └── temp/           # Intermediate files produced during processing
 ├── docs/
-│   ├── manuscript/
-│   ├── notes/
-│   ├── ref/
-│   └── reports/
+│   ├── manuscript/     # Manuscript source and drafts
+│   ├── notes/          # Working notes and ideas
+│   ├── ref/            # Background material and reference documents
+│   └── reports/        # Reports and notebooks
 ├── results/
-│   ├── figures/
-│   └── output/
-└── src/                # Your scripts
+│   ├── figures/        # Figures for manuscripts and reports
+│   └── output/         # Other analysis outputs, such as tables
+└── src/                # Scripts for processing and analysis
 ```
 
-## Sharing safely
+Empty folders contain `.gitkeep` placeholders. `docs/notes/` and `docs/ref/` each come with a short README.
 
-`.env` files, common private-key files, and the three data subfolders above are ignored. Other locations, including `results/`, are not. Only put placeholder values in `.env.example`.
-
-Review changes before pushing: ignore rules do not protect files already tracked by Git. If you commit a credential, revoke or rotate it; deleting it does not remove it from history.
+Git ignores `bin/` and the three data subfolders by default. Files in `results/` can be tracked, so check outputs for sensitive data before committing them.
 
 ## License and citation
 
-Licensed under the [MIT License](LICENSE.md). See [CITATION.md](CITATION.md) for citation details.
+[MIT License](LICENSE.md) · [How to cite this project](CITATION.md)
