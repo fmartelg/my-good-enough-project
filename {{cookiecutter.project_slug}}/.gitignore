@@ -1,0 +1,23 @@
+# exclude the local Python environment and caches
+/.venv/
+__pycache__/
+*.py[cod]
+
+# exclude local secrets and private keys; sanitize examples before committing
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# exclude compiled binaries and external models
+/bin
+
+# exclude data from source control by default
+/data/temp
+/data/processed
+/data/raw

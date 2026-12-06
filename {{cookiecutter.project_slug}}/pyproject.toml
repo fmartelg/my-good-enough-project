@@ -1,0 +1,10 @@
+[project]
+name = {{ cookiecutter.project_slug | tojson }}
+version = {{ cookiecutter.version | tojson }}
+description = {{ cookiecutter.project_short_description | tojson }}
+readme = "README.md"
+requires-python = {{ (">=" ~ cookiecutter.python_version) | tojson }}
+dependencies = []
+
+[tool.uv]
+package = false
